@@ -552,6 +552,31 @@
   margin-bottom: 18px;
 }
 
+/* Shortcut methods */
+.santa-methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.santa-method {
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 2px solid var(--green);
+  background: var(--paper);
+  color: var(--green);
+}
+.santa-method:hover {
+  background: #eef5f3;
+}
+.santa-method.on {
+  background: var(--green);
+  color: #fff;
+}
+
 /* Test set */
 .santa-lock {
   text-align: center;
