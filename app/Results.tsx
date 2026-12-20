@@ -104,8 +104,9 @@ export default function Results({rows}: {rows: TestRow[] | null}) {
             <li>
               <FaExclamationTriangle aria-hidden="true" />
               <span>
-                Every party here is simulated. Real hats aren't perfectly fair: people peek, swap papers, or put back
-                only their own paper. Only redrawing everything keeps every draw equally likely.
+                Every party here is simulated, and the model assumes the group redraws everything. Many real groups
+                use a shortcut instead, and the shortcuts section shows those aren't fair: with "put it back", the last
+                person to draw gets the one before them about 1.6 times as often as they should.
               </span>
             </li>
             <li>
