@@ -55,8 +55,10 @@ export default function ShortcutFair() {
 
   const fairSmall = 1 / smallDraws.length;
   const fairLast = 1 / 9;
-  const marginSmall = 2 * Math.sqrt((fairSmall * (1 - fairSmall)) / SMALL_RUNS);
-  const marginLast = 2 * Math.sqrt((fairLast * (1 - fairLast)) / BIG_RUNS);
+  // One standard error for each bar. A bar turns red only past 3 of them, strict enough for 9 bars at once.
+  const seSmall = Math.sqrt((fairSmall * (1 - fairSmall)) / SMALL_RUNS);
+  const marginSmall = 2 * seSmall;
+  const seLast = Math.sqrt((fairLast * (1 - fairLast)) / BIG_RUNS);
 
   const small = results[method].small;
   const last = results[method].last;
@@ -80,14 +82,24 @@ export default function ShortcutFair() {
     <>
       <div className="santa-card">
         <div className="santa-methods" role="radiogroup" aria-label="How the group draws">
-          {METHODS.map(m => (
+          {METHODS.map((m, i) => (
             <button
               key={m.id}
+              id={`santa-method-${m.id}`}
               type="button"
               role="radio"
               aria-checked={method === m.id}
+              tabIndex={method === m.id ? 0 : -1}
               className={`santa-method${method === m.id ? ' on' : ''}`}
               onClick={() => setMethod(m.id)}
+              onKeyDown={e => {
+                const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+                if (step === 0) return;
+                e.preventDefault();
+                const next = METHODS[(i + step + METHODS.length) % METHODS.length].id;
+                setMethod(next);
+                document.getElementById(`santa-method-${next}`)?.focus();
+              }}
             >
               {m.name}
             </button>
@@ -101,7 +113,7 @@ export default function ShortcutFair() {
             <div className="santa-stat-value">{(100 * gap).toFixed(1)} points</div>
             <div className="santa-help">Chance alone: under {(100 * marginSmall).toFixed(1)}</div>
           </div>
-          <div className={`santa-stat${last[top] - fairLast > 2 * marginLast ? ' red' : ''}`}>
+          <div className={`santa-stat${last[top] - fairLast > 3 * seLast ? ' red' : ''}`}>
             <div className="santa-stat-label">Meron draws last, and buys for {BIG[top]}</div>
             <div className="santa-stat-value">{pct(last[top])}</div>
             <div className="santa-help">Fair: {pct(fairLast)} for each person</div>
@@ -141,13 +153,13 @@ export default function ShortcutFair() {
                 <ReferenceLine y={100 * fairSmall} stroke={GOLD} strokeWidth={2} strokeDasharray="6 4" />
                 <Bar dataKey="chance" radius={[4, 4, 0, 0]}>
                   {smallData.map((d, i) => (
-                    <Cell key={i} fill={Math.abs(d.chance / 100 - fairSmall) > 2 * marginSmall ? RED : GREEN} />
+                    <Cell key={i} fill={Math.abs(d.chance / 100 - fairSmall) > 3 * seSmall ? RED : GREEN} />
                   ))}
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <p className="santa-caption">Red bars are further from fair than chance alone would explain. {SMALL_RUNS.toLocaleString()} simulated draws.</p>
+          <p className="santa-caption">Red bars are more than 3 standard errors from fair, too far for chance alone. {SMALL_RUNS.toLocaleString()} simulated draws.</p>
         </div>
 
         <div className="santa-card">
@@ -170,7 +182,7 @@ export default function ShortcutFair() {
                 <ReferenceLine y={100 * fairLast} stroke={GOLD} strokeWidth={2} strokeDasharray="6 4" />
                 <Bar dataKey="chance" radius={[4, 4, 0, 0]}>
                   {lastData.map((d, i) => (
-                    <Cell key={i} fill={Math.abs(d.chance / 100 - fairLast) > 2 * marginLast ? RED : GREEN} />
+                    <Cell key={i} fill={Math.abs(d.chance / 100 - fairLast) > 3 * seLast ? RED : GREEN} />
                   ))}
                 </Bar>
               </BarChart>
@@ -183,9 +195,9 @@ export default function ShortcutFair() {
       <div className="santa-card" style={{marginTop: 24}}>
         <h3>What this means</h3>
         <p style={{margin: 0}}>
-          With <strong>Put it back</strong>, the last people to draw choose from a hat that the others have already
-          picked over, so Meron ends up buying for Yonas, who drew just before, about 1.6 times as often as is fair.
-          With <strong>Swap it</strong>, the bias is quieter: draws where two people buy for each other come out less
+          With <strong>Put it back</strong>, if Yonas's own name is still in the hat when it's his turn, he can't
+          take it, so it is often the paper left over for Meron. That is why Meron buys for Yonas about 1.6 times
+          as often as is fair. With <strong>Swap it</strong>, the bias is quieter: draws where two people buy for each other come out less
           often than they should. Only <strong>Redraw everything</strong> gives every valid draw the same chance.
         </p>
       </div>
