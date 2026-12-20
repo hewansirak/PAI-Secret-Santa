@@ -5,6 +5,8 @@ My final project for Probability for AI (Stanford, Code in Place), December
 asks: how often does someone pull out their own name, how many redraws does a
 group need, and what changes when couples can't draw each other?
 
+Live site: https://pai-secret-santa-9u13.vercel.app
+
 - The model: the number of bad papers in a draw is Poisson(λ), so a draw works
   with chance e^(−λ). λ is fitted by score on 10,000 simulated parties, and
   checked on a locked test set and against the exact count.
