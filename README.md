@@ -1,3 +1,23 @@
+# Will your Secret Santa need a redraw?
+
+My final project for Probability for AI (Stanford, Code in Place), December
+2026. A Christmas website that draws Secret Santa names for a real group and
+asks: how often does someone pull out their own name, how many redraws does a
+group need, and what changes when couples can't draw each other?
+
+- The model: the number of bad papers in a draw is Poisson(λ), so a draw works
+  with chance e^(−λ). λ is fitted by score on 10,000 simulated parties, and
+  checked on a locked test set and against the exact count.
+- The site is in `app/` (start at `app/App.tsx`). The thumbnail is
+  `thumbnail/thumbnail.png`, and the video plan is
+  `video/SECRET-SANTA-SCRIPT.md`.
+- Every party is simulated. See `AI-NOTES.md` for how AI was used.
+
+To preview: `npm install`, then `npm run dev`. To check the course rules:
+`node tools/check.mjs`.
+
+---
+
 # Probability for AI final project starter bundle
 
 This folder has templates and instructions for your final project. You can use it with any AI tool.
