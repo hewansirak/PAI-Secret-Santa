@@ -201,6 +201,10 @@ export default function App() {
               Pick a group, and the computer throws 10,000 simulated parties. It finds the λ with the best score
               and compares the model with the simulation and with the exact count.
             </p>
+            <p className="santa-help" style={{margin: '-12px 0 20px'}}>
+              Data: every party on this page is simulated in your browser with fixed random seeds. No real data was
+              collected.
+            </p>
             <SantaCharts />
           </div>
         </section>
