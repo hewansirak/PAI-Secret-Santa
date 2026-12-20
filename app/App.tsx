@@ -1,7 +1,7 @@
 // Will your Secret Santa need a redraw? A Probability for AI final project.
 import './santa.css';
 import {useMemo, useState} from 'react';
-import {FaFlagCheckered, FaGift, FaLock, FaPenFancy, FaProjectDiagram, FaSnowflake, FaStar, FaChartBar, FaTree} from 'react-icons/fa';
+import {FaFlagCheckered, FaGift, FaLock, FaPenFancy, FaProjectDiagram, FaSnowflake, FaChartBar, FaTree} from 'react-icons/fa';
 import guesses from './guesses.json';
 import {HatAndTree, Snowbank, Snowfall, FooterSnow} from './HeroArt';
 import PlayDraw from './PlayDraw';
@@ -78,9 +78,6 @@ export default function App() {
         <Snowfall />
         <div className="santa-wrap santa-hero-grid">
           <div>
-            <p className="santa-kicker">
-              <FaStar aria-hidden="true" /> Probability for AI, Stanford. Final project
-            </p>
             <h1>Will your Secret Santa need a redraw?</h1>
             <p className="santa-hero-lead">
               Everyone puts their name in a hat and draws one. But what if you pull out your own name? A probability
@@ -236,21 +233,7 @@ export default function App() {
       <footer className="santa-footer">
         <FooterSnow />
         <div className="santa-wrap">
-          <p>
-            Data: every party on this page is simulated in your browser (training seed 2026, locked test seed 1225).
-            No real data was collected.
-          </p>
-          <p>
-            AI use: built with Claude Code. The question, the guesses and the decisions are my own; the AI wrote most
-            of the code and drafts, and I reviewed them.
-          </p>
-          <p style={{margin: 0}}>
-            Made for{' '}
-            <a href="https://pai.stanford.edu" rel="noreferrer">
-              Probability for AI
-            </a>
-            , Stanford, December 2026. Merry Christmas.
-          </p>
+          <p style={{margin: 0}}>Dec 20 2026</p>
         </div>
       </footer>
     </div>
