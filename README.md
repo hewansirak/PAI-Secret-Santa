@@ -12,10 +12,6 @@ Live site: https://pai-secret-santa-9u13.vercel.app
 - The model: the number of bad papers in a draw is Poisson(λ), so a draw works
   with chance e^(−λ). λ is fitted by score on 10,000 simulated parties, and
   checked on a locked test set and against the exact count.
-- The site is in `app/` (start at `app/App.tsx`). The thumbnail is
-  `thumbnail/thumbnail.png`, and the video plan is
-  `video/SECRET-SANTA-SCRIPT.md`.
-- Every party is simulated. See `AI-NOTES.md` for how AI was used.
 
 To preview: `npm install`, then `npm run dev`. To check the course rules:
 `node tools/check.mjs`.
