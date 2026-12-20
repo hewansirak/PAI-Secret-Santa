@@ -15,7 +15,7 @@ interface Flake {
 function makeFlakes(count: number): Flake[] {
   const rand = seededRandom(1225);
   return Array.from({length: count}, () => {
-    const size = 2 + rand() * 6;
+    const size = 7 + rand() * 13;
     const duration = 7 + rand() * 10;
     return {
       left: rand() * 100,
@@ -29,7 +29,25 @@ function makeFlakes(count: number): Flake[] {
   });
 }
 
-const FLAKES = makeFlakes(130);
+const FLAKES = makeFlakes(110);
+
+/** One six-armed snowflake, drawn in a 24 by 24 box. */
+const ARMS = [0, 60, 120, 180, 240, 300];
+function FlakeShape({size}: {size: number}) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" style={{display: 'block'}}>
+      <g stroke="#ffffff" strokeWidth={1.8} strokeLinecap="round" fill="none">
+        {ARMS.map(a => (
+          <g key={a} transform={`rotate(${a} 12 12)`}>
+            <line x1={12} y1={12} x2={12} y2={2} />
+            <line x1={12} y1={5.5} x2={9.5} y2={3.5} />
+            <line x1={12} y1={5.5} x2={14.5} y2={3.5} />
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+}
 
 /** Gently falling snow. It stays still for people who ask for less motion. */
 export function Snowfall() {
@@ -51,7 +69,9 @@ export function Snowfall() {
               '--rest': `${f.rest}px`,
             } as CSSProperties
           }
-        />
+        >
+          <FlakeShape size={f.size} />
+        </span>
       ))}
     </div>
   );

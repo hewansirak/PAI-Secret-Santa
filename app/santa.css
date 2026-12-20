@@ -156,9 +156,7 @@
 }
 .santa-flake {
   position: absolute;
-  top: -12px;
-  border-radius: 50%;
-  background: #fff;
+  top: -24px;
   animation-name: santa-fall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
