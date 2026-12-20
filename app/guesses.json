@@ -1,0 +1,17 @@
+{
+  "writtenOn": "20 December 2026",
+  "howSure": 0.5,
+  "q1": {
+    "question": "With 10 people, what is the chance that at least one person draws their own name?",
+    "guess": 0.63,
+    "note": "Not a blind guess: I had already been told about 63% before I wrote it down."
+  },
+  "q2": {
+    "question": "With 10 people, how many draws does a group need on average before nobody has their own name?",
+    "guess": 2
+  },
+  "q3": {
+    "question": "With 5 couples (nobody may draw themselves or their partner), what is the chance that one draw works?",
+    "guess": 0.3
+  }
+}
