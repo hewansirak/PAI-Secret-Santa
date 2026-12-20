@@ -112,12 +112,6 @@ export default function Results({rows}: {rows: TestRow[] | null}) {
             <li>
               <FaExclamationTriangle aria-hidden="true" />
               <span>
-                No real-world data. A next step is to ask real Secret Santa groups how many redraws they needed.
-              </span>
-            </li>
-            <li>
-              <FaExclamationTriangle aria-hidden="true" />
-              <span>
                 Real groups have more rules, like "not the same person as last year". The model only knows about
                 yourself and your partner.
               </span>
