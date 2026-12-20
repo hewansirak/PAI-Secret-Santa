@@ -1,7 +1,8 @@
 // Will your Secret Santa need a redraw? A Probability for AI final project.
 import './santa.css';
 import {useMemo, useState} from 'react';
-import {FaFlagCheckered, FaGift, FaLock, FaPenFancy, FaProjectDiagram, FaSnowflake, FaChartBar, FaTree} from 'react-icons/fa';
+import {FaFlagCheckered, FaGift, FaLock, FaPenFancy, FaProjectDiagram, FaSnowflake, FaChartBar, FaTree, FaBalanceScale} from 'react-icons/fa';
+import ShortcutFair from './ShortcutFair';
 import guesses from './guesses.json';
 import {HatAndTree, Snowbank, Snowfall, FooterSnow} from './HeroArt';
 import PlayDraw from './PlayDraw';
@@ -69,6 +70,7 @@ export default function App() {
           <a href="#guesses">Guesses</a>
           <a href="#model">Model</a>
           <a href="#simulate">Simulate</a>
+          <a href="#shortcuts">Shortcuts</a>
           <a href="#test">Test set</a>
           <a href="#results">Results</a>
         </div>
@@ -200,6 +202,21 @@ export default function App() {
               and compares the model with the simulation and with the exact count.
             </p>
             <SantaCharts />
+          </div>
+        </section>
+
+        <Divider />
+
+        <section id="shortcuts" className="santa-section">
+          <div className="santa-wrap">
+            <h2>
+              <FaBalanceScale aria-hidden="true" /> Is your group's shortcut fair?
+            </h2>
+            <p className="santa-intro">
+              Redrawing everything gets tiring, so many groups take a shortcut. Pick one below and see what it does
+              to the odds. Every draw here is simulated.
+            </p>
+            <ShortcutFair />
           </div>
         </section>
 
