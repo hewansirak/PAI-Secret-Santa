@@ -78,8 +78,9 @@ export default function Results({rows}: {rows: TestRow[] | null}) {
             confident about the answers <em>for the model's story</em>.
           </p>
           <p>
-            The Poisson model is a shortcut. It is spot on without couples (36.8%), but with 5 couples it says 13.5%
-            while the true chance is 12.1%, which is outside the margin. So the Poisson story is a good guide, not the
+            The Poisson model is a shortcut. It is spot on without couples (36.8%), but with 5 couples it says about
+            13.5% to 13.8% while the true chance is 12.1%, which is outside the margin. It also says 7.2 draws, when
+            groups really need about 8. So the Poisson story is a good guide, not the
             last word.
           </p>
           <p style={{margin: 0}}>
