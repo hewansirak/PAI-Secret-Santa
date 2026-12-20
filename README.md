@@ -1,5 +1,7 @@
 # Will your Secret Santa need a redraw?
 
+![Will your Secret Santa need a redraw? A top hat of names next to a Christmas tree, on Stanford red with snow](thumbnail/thumbnail.png)
+
 My final project for Probability for AI (Stanford, Code in Place), December
 2026. A Christmas website that draws Secret Santa names for a real group and
 asks: how often does someone pull out their own name, how many redraws does a
