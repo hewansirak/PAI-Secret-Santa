@@ -250,7 +250,13 @@ export default function App() {
       <footer className="santa-footer">
         <FooterSnow />
         <div className="santa-wrap">
-          <p style={{margin: 0}}>Dec 20 2026</p>
+          <p style={{margin: 0}}>
+            Made for{' '}
+            <a href="https://pai.stanford.edu" rel="noreferrer">
+              Probability for AI
+            </a>
+            , Stanford, December 2026. Merry Christmas.
+          </p>
         </div>
       </footer>
     </div>
