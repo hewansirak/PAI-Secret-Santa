@@ -123,13 +123,9 @@ export default function App() {
 
         <section id="guesses" className="santa-section">
           <div className="santa-wrap">
-            <h2>
+            <h2 style={{marginBottom: 20}}>
               <FaPenFancy aria-hidden="true" /> My guesses, before looking
             </h2>
-            <p className="santa-intro">
-              Written down on {guesses.writtenOn}, before any simulation. I was about {Math.round(100 * guesses.howSure)}%
-              sure of them.
-            </p>
             <div className="santa-grid3">
               <div className="santa-tag">
                 <p className="santa-tag-label">Q1</p>
