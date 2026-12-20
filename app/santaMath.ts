@@ -200,6 +200,106 @@ export function marginOfError(p: number, n: number): number {
   return 2 * Math.sqrt((p * (1 - p)) / n);
 }
 
+// ---------- Shortcuts that real groups use (no couples) ----------
+
+export type Method = 'fair' | 'putBack' | 'swap';
+
+function noSelfDraws(hat: number[]): boolean {
+  return hat.every((to, from) => to !== from);
+}
+
+/** The fair way: shuffle the whole hat until nobody has their own name. */
+export function drawFair(n: number, rand: () => number): number[] {
+  for (;;) {
+    const hat = drawHat(n, rand);
+    if (noSelfDraws(hat)) return hat;
+  }
+}
+
+/**
+ * Draw one at a time. If you pull your own name, put it back and draw again.
+ * If the last person is left with only their own name, everyone starts over.
+ */
+export function drawPutBack(n: number, rand: () => number): number[] {
+  for (;;) {
+    const left = Array.from({length: n}, (_, i) => i);
+    const hat: number[] = [];
+    let stuck = false;
+    for (let i = 0; i < n; i++) {
+      const allowed = left.filter(x => x !== i);
+      if (allowed.length === 0) {
+        stuck = true;
+        break;
+      }
+      const pick = allowed[Math.floor(rand() * allowed.length)];
+      hat.push(pick);
+      left.splice(left.indexOf(pick), 1);
+    }
+    if (!stuck) return hat;
+  }
+}
+
+/** Everyone draws at once. Anyone holding their own name swaps with a random other person, until nobody does. */
+export function drawSwap(n: number, rand: () => number): number[] {
+  const hat = drawHat(n, rand);
+  for (;;) {
+    const i = hat.findIndex((to, from) => to === from);
+    if (i < 0) return hat;
+    let j = i;
+    while (j === i) j = Math.floor(rand() * n);
+    const t = hat[i];
+    hat[i] = hat[j];
+    hat[j] = t;
+  }
+}
+
+export function drawWith(method: Method, n: number, rand: () => number): number[] {
+  if (method === 'putBack') return drawPutBack(n, rand);
+  if (method === 'swap') return drawSwap(n, rand);
+  return drawFair(n, rand);
+}
+
+/** Every valid draw for n people (nobody has their own name), in a fixed order. */
+export function allValidDraws(n: number): number[][] {
+  const out: number[][] = [];
+  const hat: number[] = [];
+  const used = Array.from({length: n}, () => false);
+  const walk = (i: number) => {
+    if (i === n) {
+      out.push([...hat]);
+      return;
+    }
+    for (let to = 0; to < n; to++) {
+      if (to === i || used[to]) continue;
+      used[to] = true;
+      hat.push(to);
+      walk(i + 1);
+      hat.pop();
+      used[to] = false;
+    }
+  };
+  walk(0);
+  return out;
+}
+
+/** SIMULATED: how often each valid draw comes out with a method. */
+export function drawFrequencies(method: Method, n: number, runs: number, seed: number): number[] {
+  const draws = allValidDraws(n);
+  const index = new Map(draws.map((d, i) => [d.join(','), i]));
+  const counts = draws.map(() => 0);
+  const rand = seededRandom(seed);
+  for (let r = 0; r < runs; r++) counts[index.get(drawWith(method, n, rand).join(',')) ?? 0]++;
+  return counts.map(c => c / runs);
+}
+
+/** SIMULATED: who the last person to draw ends up buying for, as fractions over drawing order. */
+export function lastDrawerGets(method: Method, n: number, runs: number, seed: number): number[] {
+  const counts = Array.from({length: n}, () => 0);
+  const rand = seededRandom(seed);
+  for (let r = 0; r < runs; r++) counts[drawWith(method, n, rand)[n - 1]]++;
+  return counts.map(c => c / runs);
+}
+
 // ---------- Real draws for the Play section ----------
 
 export interface Person {
